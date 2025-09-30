@@ -1,0 +1,78 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Blank Template</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
+    <style>
+
+
+        body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centers horizontally */
+    justify-content: center; /* centers vertically */
+    text-align: center;
+    gap: 7%;
+    height: 100%;  /* make body fill the full screen */
+    margin: 0;     /* remove default browser margins */
+}
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        .gradient-background {
+            background: linear-gradient(93deg, #39ff1a, #948152, #90fb45, #7a1fa4);
+            background-size: 240% 240%;
+            animation: gradient-animation 24s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+
+
+
+    @media (max-width: 600px) {
+    input[name="guess"] {
+        width: 90%;
+        font-size: 16px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+
+    </style>
+</head>
+<body class="gradient-background">
+
+    <audio {% if correct %}autoplay{% endif %} volume="0.0">
+        {% if correct %}
+        <source src="{{ correct }}" type="audio/mpeg">
+        {% endif %}
+    </audio>
+
+    <p>{{ message }}</p>
+    <p>{{message1}}</p>
+
+    <img src="{{ url_for('static', filename=current_object) }}" 
+         alt="Random image" width="70vw" height="auto;" 
+    </img>
+
+    <form method="POST">
+        <input name="guess" autofocus autocomplete="on">
+        <input type="submit" value="Guess">
+    </form>
+</body>
+</html>

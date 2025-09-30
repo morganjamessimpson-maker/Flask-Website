@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+
+                body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centers horizontally */
+    justify-content: center; /* centers vertically */
+    text-align: center;
+    gap: 1%;
+    height: 100%;  /* make body fill the full screen */
+    margin: 0;     /* remove default browser margins */
+}
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        .gradient-background {
+            background: linear-gradient(93deg, #39ff1a, #948152, #90fb45, #7a1fa4);
+            background-size: 240% 240%;
+            animation: gradient-animation 24s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="gradient-background">
+
+    <form action="/party" method="POST">
+        <button style="padding: 10px 20px; font-size: 24px;" type="submit">Multiplayer</button>
+    </form>
+
+
+    <form action="/single" method="POST">
+        <button style="padding: 10px 20px; font-size: 24px;" type="submit">singleplayer</button>
+    </form>
+
+    
+    <form action="/isingle" method="POST">
+        <button style="padding: 10px 20px; font-size: 24px;" type="submit">impossible singleplayer</button>
+    </form>
+</form>
+</body>
+</html>

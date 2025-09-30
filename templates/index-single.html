@@ -1,0 +1,93 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Blank Template</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/light.css" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js"></script>
+    <p id="demo"></p>
+    <p>{{message1}}</p>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        .gradient-background {
+            background: linear-gradient(93deg, #39ff1a, #948152, #90fb45, #7a1fa4);
+            background-size: 240% 240%;
+            animation: gradient-animation 24s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="gradient-background">
+
+    {% if session["team"] %}
+    <sl-dialog label="Hello" closable>
+         <p>{{ final_message }}</p>
+    </sl-dialog>
+    {% endif %}
+
+    <audio {% if correct %}autoplay{% endif %} volume="0.0">
+        {% if correct %}
+        <source src="{{ correct }}" type="audio/mpeg">
+        {% endif %}
+    </audio>
+
+    <p style="margin-top: 10dvh; margin-left: 85dvh;">{{ message }}</p>
+
+    <img src="{{ url_for('static', filename=current_object) }}" 
+         alt="Random image" width="120vh" height="120vh" 
+         style="margin-top: 40vh; margin-left: 90vh;">
+
+    <form method="POST">
+        <input name="guess" autofocus autocomplete="on"
+               style="width: 400px; height: 25px; font-size: 24px; padding: 10px; border-radius: 5px 0 0 5px; margin-top: 10dvh; margin-left: 71dvh;">
+        <input type="submit" value="Guess"
+               style="height: 50px; font-size: 24px; text-align: center; border-radius: 0 5px 5px 0;">
+    </form>
+
+    <h1 style="margin-left: 85dvh;">Welcome to Flask!</h1>
+
+
+
+<script>
+  // Set countdown length in seconds
+  var timeLeft = 15; // change to however many seconds you want
+
+  var x = setInterval(function() {
+    document.getElementById("demo").innerHTML = timeLeft + "s";
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+      clearInterval(x);
+      document.getElementById("demo").innerHTML = "Times up";
+
+      // Send POST request to Flask when time is up
+      fetch("/timeup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({message: "Timer finished"})
+      })
+      .then(response => response.json())
+      .then(data => console.log("Flask response:", data));
+    }
+  }, 1000);
+</script>
+
+  </script>
+</body>
+</html>
